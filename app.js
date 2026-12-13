@@ -6,6 +6,7 @@ const SHOP = "Annai Tea Shop";
 
 const menu = [
   { item: "Tea", price: 12 },
+  { item: "ginger-tea", price: 15 },
   { item: "Coffee", price: 15 },
   { item: "Bun Butter", price: 25 }
 ];
