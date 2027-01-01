@@ -5,7 +5,7 @@ const VERSION = "1.0";
 const SHOP = "Annai Tea Shop";
 
 const menu = [
-  { item: "Tea", price: 15 },
+  { item: "Tea", price: 20 },
   { item: "ginger-tea", price: 15 },
   { item: "Coffee", price: 15 },
   { item: "Bun Butter", price: 25 }
@@ -22,4 +22,8 @@ app.get("/", (req, res) => {
 
 app.get("/health", (req, res) => res.json({ status: "ok", version: VERSION }));
 
-app.listen(PORT, () => console.log(`${SHOP} running on port ${PORT}`));
+if (require.main === module) {
+  app.listen(PORT, () => console.log(`${SHOP} running on port ${PORT}`));
+}
+
+module.exports = app;
