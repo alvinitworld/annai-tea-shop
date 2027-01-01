@@ -96,7 +96,7 @@ index.js -> file name
     docker pull alvinselva/annai-tea-shop:latest
     docker run -d -p 8080:3000 alvinselva/annai-tea-shop:latest
 
-
+timeout-minutes: 1
   -----
   app.test.js
       ----------
