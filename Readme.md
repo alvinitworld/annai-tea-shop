@@ -4,14 +4,21 @@ node_modules/
 .env
 npm-debug.log
 ==========
-    const express = require('express');
-    const app = express();
+app.test.js
+
+    ----------
+    const { test } = require('node:test');
+    const assert = require('node:assert');
+    const app = require('./app');
     
-    app.get('/', (req, res) => {
-      res.send('☕ Annai Tea Shop');
+    test('home page returns 200', async () => {
+      const server = app.listen(0);
+      const { port } = server.address();
+      const res = await fetch(`http://localhost:${port}/`);
+      assert.strictEqual(res.status, 200);
+      server.close();
     });
-    
-    module.exports = app;
+
 
 ================
 
@@ -86,8 +93,9 @@ index.js -> file name
     git push origin main
     ----------
 
-    docker pull <username>/annai-tea-shop:latest
-    docker run -d -p 8080:3000 <username>/annai-tea-shop:latest
+    docker pull alvinselva/annai-tea-shop:latest
+    docker run -d -p 8080:3000 alvinselva/annai-tea-shop:latest
+
 
   -----
   app.test.js
